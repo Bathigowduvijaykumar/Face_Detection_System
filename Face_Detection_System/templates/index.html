@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Face Detection System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">FACE AI</div>
+
+        <h1>Face Detection System</h1>
+
+        <p>Smart face detection powered by Python and OpenCV</p>
+    </header>
+
+    <main class="container">
+
+        <!-- IMAGE UPLOAD SECTION -->
+
+        <section class="card">
+
+            <div class="section-icon">📷</div>
+
+            <h2>Image Face Detection</h2>
+
+            <p class="description">
+                Upload an image to detect and count faces.
+            </p>
+
+            <label for="imageInput" class="upload-area">
+                <span class="upload-icon">⬆</span>
+                <strong>Choose an image</strong>
+                <small>JPG, JPEG, PNG or WEBP</small>
+            </label>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            >
+
+            <p id="fileName">No image selected</p>
+
+            <button id="detectButton" type="button">
+                Detect Faces
+            </button>
+
+            <p id="uploadStatus" class="status" aria-live="polite"></p>
+
+            <div class="image-result">
+
+                <img
+                    id="resultImage"
+                    alt="Face detection result"
+                    hidden
+                >
+
+            </div>
+
+            <div class="count-box">
+
+                <span>Total Faces Detected</span>
+
+                <h3 id="faceCount">0</h3>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEBCAM SECTION -->
+
+        <section class="card">
+
+            <div class="section-icon">🎥</div>
+
+            <h2>Live Face Detection</h2>
+
+            <p class="description">
+                Use your webcam to detect faces in real time.
+            </p>
+
+            <div class="camera-container">
+
+                <video
+                    id="webcam"
+                    autoplay
+                    muted
+                    playsinline
+                ></video>
+
+                <img
+                    id="liveResult"
+                    alt="Live face detection result"
+                    hidden
+                >
+
+                <div id="cameraPlaceholder">
+                    Camera preview will appear here
+                </div>
+
+            </div>
+
+            <canvas id="canvas" hidden></canvas>
+
+            <div class="buttons">
+
+                <button id="startButton" type="button">
+                    Start Camera
+                </button>
+
+                <button
+                    id="stopButton"
+                    type="button"
+                    class="stop-button"
+                    disabled
+                >
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <p id="cameraStatus" class="status" aria-live="polite">
+                Camera is currently stopped.
+            </p>
+
+            <div class="count-box">
+
+                <span>Live Faces Detected</span>
+
+                <h3 id="liveFaceCount">0</h3>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <h3>Face Detection System</h3>
+
+        <p>Developed using Python | Flask | OpenCV</p>
+
+        <p class="copyright">
+            © 2026 Face Detection Project. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
